@@ -1,0 +1,47 @@
+<div class="container mt-4">
+
+  <h3>Usuarios</h3>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="card p-3 mb-3">
+
+    <input type="text" placeholder="Nombre" formControlName="nombre" class="form-control mb-2">
+
+    <input type="email" placeholder="Email" formControlName="email" class="form-control mb-2">
+
+    <input type="text" placeholder="Teléfono" formControlName="telefono" class="form-control mb-2">
+
+    <button class="btn btn-primary">
+      {{ usuarioId ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+    <button type="button" class="btn btn-secondary ms-2"
+            *ngIf="usuarioId"
+            (click)="cancelar()">
+      Cancelar
+    </button>
+
+  </form>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of usuarios">
+        <td>{{ u.nombre }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.telefono }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="editar(u)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(u.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

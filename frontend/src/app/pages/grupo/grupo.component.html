@@ -1,0 +1,40 @@
+<div class="container mt-4">
+  <h3>Gestión de Grupos</h3>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="card p-3 shadow">
+
+    <div class="row mb-2">
+      <div class="col">
+        <input class="form-control" formControlName="nombre" placeholder="Nombre del grupo">
+      </div>
+      <div class="col">
+        <input class="form-control" formControlName="descripcion" placeholder="Descripción">
+      </div>
+    </div>
+
+    <button class="btn btn-success">
+      {{ grupoId ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+  </form>
+
+  <table class="table table-bordered mt-4">
+    <thead class="table-dark">
+      <tr>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let g of grupos">
+        <td>{{ g.nombre }}</td>
+        <td>{{ g.descripcion }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="editar(g)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(g.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

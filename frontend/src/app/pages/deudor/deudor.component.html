@@ -1,0 +1,59 @@
+<div class="container mt-4">
+  <h3>Gestión de Deudores</h3>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="card p-3 shadow">
+
+    <div class="row mb-3">
+      <div class="col">
+        <input type="number" class="form-control"
+          formControlName="monto"
+          placeholder="Monto">
+      </div>
+
+      <div class="col">
+        <input class="form-control"
+          formControlName="estado"
+          placeholder="Estado">
+      </div>
+
+      <div class="col">
+        <select class="form-select" formControlName="usuarioId">
+          <option value="">Seleccione Usuario</option>
+          <option *ngFor="let u of usuarios" [value]="u.id">
+            {{ u.nombre }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary">
+      {{ deudorId ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+  </form>
+
+  <table class="table table-hover mt-4">
+    <thead class="table-dark">
+      <tr>
+        <th>Monto</th>
+        <th>Estado</th>
+        <th>Usuario</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let d of deudores">
+        <td>{{ d.monto }}</td>
+        <td>{{ d.estado }}</td>
+        <td>{{ d.usuario.nombre }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2"
+            (click)="editar(d)">Editar</button>
+          <button class="btn btn-danger btn-sm"
+            (click)="eliminar(d.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

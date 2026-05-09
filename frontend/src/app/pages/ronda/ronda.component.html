@@ -1,0 +1,58 @@
+<div class="container mt-4">
+  <h3>Gestión de Rondas</h3>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="card p-3 shadow">
+
+    <div class="row mb-3">
+      <div class="col">
+        <input type="number" class="form-control"
+          formControlName="numero"
+          placeholder="Número de ronda">
+      </div>
+
+      <div class="col">
+        <input type="date" class="form-control"
+          formControlName="fecha">
+      </div>
+
+      <div class="col">
+        <select class="form-select" formControlName="grupoId">
+          <option value="">Seleccione Grupo</option>
+          <option *ngFor="let g of grupos" [value]="g.id">
+            {{ g.nombre }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-primary">
+      {{ rondaId ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+  </form>
+
+  <table class="table table-striped mt-4">
+    <thead class="table-dark">
+      <tr>
+        <th>Número</th>
+        <th>Fecha</th>
+        <th>Grupo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let r of rondas">
+        <td>{{ r.numero }}</td>
+        <td>{{ r.fecha }}</td>
+        <td>{{ r.grupo.nombre }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2"
+            (click)="editar(r)">Editar</button>
+          <button class="btn btn-danger btn-sm"
+            (click)="eliminar(r.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
